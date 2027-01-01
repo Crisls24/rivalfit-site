@@ -20,5 +20,8 @@ export const NAV_LINKS = [
   { href: "#rangos", label: "Rangos" },
 ] as const;
 
-/** Se muestran en el pie cuando existan, p. ej. { href: "/terminos", label: "Términos" } */
-export const LEGAL_LINKS: readonly { href: string; label: string }[] = [];
+/** Se muestran en el pie de todas las páginas. */
+export const LEGAL_LINKS = [
+  { href: "/terminos/", label: "Términos" },
+  { href: "/privacidad/", label: "Privacidad" },
+] as const;

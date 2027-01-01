@@ -1,0 +1,20 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { fillLegal } from "@/lib/legal";
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  source: string;
+}
+
+const { title, description, path, source } = Astro.props as Props;
+---
+
+{/* Sin buscadores: la página muestra un domicilio y un teléfono. */}
+<Layout title={title} description={description} path={path} index={false}>
+  <article class="legal paper">
+    <div class="legal-in" set:html={fillLegal(source)} />
+  </article>
+</Layout>

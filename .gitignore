@@ -25,6 +25,9 @@ public/apk/SHA256SUMS
 *.log
 npm-debug.log*
 
+# Nombre, domicilio, teléfono y correo de los textos legales
+legal_details.json
+
 # Secrets — nunca versionar
 *.jks
 key.properties

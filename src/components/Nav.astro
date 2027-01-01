@@ -1,14 +1,17 @@
 ---
 import Logo from "@/components/Logo.astro";
 import { NAV_LINKS } from "@/lib/site";
+
+/** En la portada los enlaces bajan a su sección; desde las demás páginas vuelven a ella. */
+const home = Astro.url.pathname === "/" ? "" : "/";
 ---
 
 <header class="nav">
   <div class="nav-in">
-    <a href="#top" class="nav-home" aria-label="Retaly, inicio"><Logo /></a>
+    <a href={`${home}#top`} class="nav-home" aria-label="Retaly, inicio"><Logo /></a>
     <nav aria-label="Principal">
-      {NAV_LINKS.map((link) => <a class="nav-link" href={link.href}>{link.label}</a>)}
-      <a class="btn btn-lime btn-sm" href="#descargar">Descargar</a>
+      {NAV_LINKS.map((link) => <a class="nav-link" href={`${home}${link.href}`}>{link.label}</a>)}
+      <a class="btn btn-lime btn-sm" href={`${home}#descargar`}>Descargar</a>
     </nav>
   </div>
 </header>

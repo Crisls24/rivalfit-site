@@ -1,11 +1,13 @@
 ---
 import Logo from "@/components/Logo.astro";
 import { LEGAL_LINKS, SITE } from "@/lib/site";
+
+const home = Astro.url.pathname === "/" ? "" : "/";
 ---
 
 <footer class="foot">
   <div class="foot-in">
-    <a href="#top" aria-label="Retaly, inicio"><Logo /></a>
+    <a href={`${home}#top`} aria-label="Retaly, inicio"><Logo /></a>
     <div class="foot-links">
       {LEGAL_LINKS.map((link) => <a href={link.href}>{link.label}</a>)}
       <span>© 2027 {SITE.name}</span>
