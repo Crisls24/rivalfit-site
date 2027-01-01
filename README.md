@@ -1,38 +1,40 @@
-# Retaly — Sitio web
+<div align="center">
 
-![Astro 7](https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white)
-![TypeScript 6](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white)
-![Tailwind CSS 4](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
+[![Página de inicio de Retaly](docs/images/inicio.webp)](https://retaly.iscx.site)
 
-**Sitio oficial y página de descarga de Retaly, la app Android que cuenta tus
-repeticiones con la cámara y las convierte en puntos para tu liga.**
+# El sitio de Retaly
 
-[Ver el sitio](https://retaly.iscx.site) ·
-[Código de la app](https://github.com/Crisls24/rivalfit-app)
+**La página donde se conoce y se descarga [Retaly](https://github.com/Crisls24/rivalfit-app), la app que cuenta tus repeticiones con la cámara.**
 
-[![Portada de Retaly: reta a tus amigos, que la cámara cuente](public/og.png)](https://retaly.iscx.site)
+[![Ver el sitio](https://img.shields.io/badge/Ver_el_sitio-B8FF00?style=for-the-badge)](https://retaly.iscx.site)
+[![Código de la app](https://img.shields.io/badge/Código_de_la_app-111111?style=for-the-badge&logo=flutter&logoColor=white)](https://github.com/Crisls24/rivalfit-app)
 
-> **In English:** The official website for Retaly, a fitness app that counts
-> reps with the phone's camera. It is a static Astro site with no UI framework,
-> self-hosted behind nginx and Cloudflare.
+Astro · TypeScript · Tailwind CSS · nginx · Cloudflare
 
-El proyecto nació como RivalFit y el repositorio conserva ese nombre.
+</div>
 
-## Qué muestra este proyecto
+## Así se ve
 
-- **Poco JavaScript:** Astro genera HTML estático. Los rangos interactivos y el
-  contador de repeticiones usan scripts propios, sin React ni librerías de UI.
-- **Accesibilidad:** navegación por teclado, enlace para saltar al contenido y
-  respeto a `prefers-reduced-motion`.
-- **SEO:** Open Graph, datos estructurados `SoftwareApplication`, `sitemap.xml`
-  y `robots.txt`.
-- **Datos personales fuera de Git:** los textos legales llevan marcadores que se
-  llenan al compilar. Si falta un dato, el build se detiene en lugar de publicar
-  un documento incompleto.
-- **Un solo lugar para editar:** nombre, dominio, navegación y versión del APK
-  viven en [`src/lib/site.ts`](src/lib/site.ts).
+![Sección de ligas: el último paga los tacos](docs/images/ligas.webp)
 
-## Ejecutar el proyecto
+![Sección de rangos: forja tu cuerpo, de bronce a divino](docs/images/rangos.webp)
+
+Los rangos cambian solos, al deslizar o al tocar una medalla.
+
+## Cómo está hecho
+
+- **Ligero:** páginas estáticas, sin React ni otra librería de interfaz.
+- **Para todos:** se navega con teclado y las animaciones se detienen si la
+  persona prefiere menos movimiento.
+- **Fácil de encontrar y compartir:** mapa del sitio, datos para buscadores e
+  imagen para redes.
+- **Sin datos personales en el código:** los textos legales se completan al
+  compilar. Si falta un dato, el sitio no se publica a medias.
+
+<details>
+<summary><b>Ejecutar el código</b></summary>
+
+<br>
 
 Necesitas Node.js 22.12 o superior.
 
@@ -42,54 +44,43 @@ cd rivalfit-site
 npm install
 ```
 
-Copia `legal_details.example.json` como `legal_details.json` y llena todos los
-campos. Para probar en local sirven datos ficticios. Git ignora ese archivo.
+Copia `legal_details.example.json` como `legal_details.json` y llena sus campos;
+para probar sirven datos ficticios. Después:
 
 ```sh
 npm run dev
 ```
 
-El sitio queda en <http://localhost:4321>.
+Abre <http://localhost:4321>. Para revisar y compilar, usa `npm run check` y
+`npm run build`.
 
-| Comando | Qué hace |
-| --- | --- |
-| `npm run dev` | Servidor de desarrollo |
-| `npm run check` | Revisa tipos y componentes de Astro |
-| `npm run build` | Genera el sitio en `dist/` |
-| `npm run preview` | Sirve `dist/` en local |
+</details>
 
-## Estructura
+<details>
+<summary><b>Estructura y publicación</b></summary>
+
+<br>
 
 ```text
 src/
-├── components/   # Secciones de la página, menú y pie
-├── layouts/      # Estructura común, SEO y datos estructurados
-├── legal/        # Textos de términos y privacidad
-├── lib/          # Datos del sitio, rangos y textos legales
+├── components/   # Una sección por archivo
+├── legal/        # Términos y privacidad
+├── lib/          # Datos del sitio y rangos
 ├── pages/        # Inicio, términos y privacidad
-└── styles/       # Colores, tipografía y estilos
-public/           # Imágenes, video, íconos y carpeta del APK
-scripts/          # Generación de la imagen para redes
-deploy/           # Ejemplo de configuración de nginx
+└── styles/       # Estilos
 ```
 
-## Despliegue
+`npm run build` genera `dist/`, que nginx publica detrás de Cloudflare.
 
-`npm run build` genera `dist/`, que nginx publica detrás de Cloudflare. El
-servidor también debe:
+- [Cómo publicar una versión del APK](public/apk/README.md)
+- [Ejemplo de configuración de nginx](deploy/nginx-retaly.example.conf)
 
-- Entregar los `.apk` como `application/vnd.android.package-archive`.
-- Permitir descargas grandes: el APK pesa unos 107 MB.
-- Redirigir `rivalfit.iscx.site` a `retaly.iscx.site` conservando la ruta. Hay un
-  ejemplo en [`deploy/nginx-retaly.example.conf`](deploy/nginx-retaly.example.conf).
+</details>
 
-El APK no se guarda en Git. Cada versión usa un nombre de archivo nuevo, porque
-Cloudflare conserva los `.apk` durante una semana. Los pasos para publicar una
-versión están en [`public/apk/README.md`](public/apk/README.md).
+---
 
-La imagen para redes se edita en `scripts/og.html` y se regenera con
-`node scripts/gen-og.mjs`, que necesita Edge o Chrome.
+<div align="center">
 
-## Autor
+Hecho por [Cristopher](https://github.com/Crisls24) · El proyecto nació como RivalFit
 
-Desarrollado por [Cristopher (@Crisls24)](https://github.com/Crisls24).
+</div>
