@@ -5,35 +5,13 @@ interface Props {
   size?: number;
 }
 
-const { markOnly = false, size = 28 } = Astro.props as Props;
+const { markOnly = false, size = 30 } = Astro.props as Props;
 ---
 
-<span class="inline-flex items-center gap-2.5" aria-hidden="true">
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 32 32"
-    fill="none"
-    class={"rounded-[6px] bg-volt dark:shadow-none"}
-    style={"padding:2px"}
-  >
-    <!-- Marca: rayo competencia / pulso de marcador -->
-    <path
-      d="M8 20h7l3-8 5 9h3"
-      stroke="#0b1200"
-      stroke-width="3.2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-    />
-    <circle cx="8" cy="20" r="2.4" fill="#0b1200" />
-    <circle cx="23" cy="21" r="2.4" fill="#0b1200" />
+<span class="logo" aria-hidden="true">
+  <svg width={size} height={size} viewBox="0 0 100 100">
+    <rect width="100" height="100" rx="24" fill="#B8FF00"></rect>
+    <path fill="#111111" d="M33.32,22L46.32,22L34.42,78L21.42,78ZM52.32,22L65.32,22C74.71,22 80.71,29.61 78.71,39C76.71,48.39 67.49,56 58.1,56L45.1,56L47.65,44L59.65,44C62.41,44 65.12,41.76 65.71,39C66.3,36.24 64.53,34 61.77,34L49.77,34ZM43.82,62L58.82,62L70.42,78L54.42,78Z"></path>
   </svg>
-  {!markOnly && (
-    <span
-      class="font-display text-[1.35rem] font-bold lowercase leading-none tracking-tight"
-      style={"letter-spacing:-0.02em"}
-    >
-      <span class="text-bone">rival</span><span class="text-volt">fit</span>
-    </span>
-  )}
+  {!markOnly && <span>RETALY</span>}
 </span>

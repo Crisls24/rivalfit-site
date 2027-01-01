@@ -1,0 +1,31 @@
+---
+import Logo from "@/components/Logo.astro";
+import Phone from "@/components/Phone.astro";
+---
+
+<section id="ligas" class="lime">
+  <div class="wrap two leagues">
+    <div class="stack">
+      <h2>El último paga los tacos.</h2>
+      <p class="lead">
+        Crea tu liga, pon el castigo e invita con un código. Son hasta 10 por liga y puedes estar en 3 a la vez: los del gym, la familia y la que se arme.
+      </p>
+      <p class="lead">Cada domingo se cierra la semana y queda claro quién mandó.</p>
+      <div class="push">
+        <Logo markOnly size={38} />
+        <div>
+          <strong>Ana te quitó el liderato</strong>
+          <span>Quedaste 2.º en Los del gym, a 48 puntos de la cima</span>
+        </div>
+      </div>
+    </div>
+    <div class="phones">
+      <Phone src="/assets/retaly/liga-gym.webp" alt="Podio de la liga Los del gym: el último paga los tacos" />
+      <Phone
+        class="phone-second"
+        src="/assets/retaly/liga-familia.webp"
+        alt="Podio de la liga La familia: quien pierda lava los platos"
+      />
+    </div>
+  </div>
+</section>

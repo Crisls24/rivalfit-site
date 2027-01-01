@@ -1,0 +1,118 @@
+---
+import { MUSCLE_RANKS, bodySrc, muscleBadgeSrc } from "@/lib/ranks";
+
+const start = MUSCLE_RANKS.findIndex((r) => r.id === "supernova");
+const first = MUSCLE_RANKS[start]!;
+---
+
+<section id="rangos" data-start={start}>
+  <div class="wrap ranks-head">
+    <h2>Forja tu cuerpo, de bronce a divino.</h2>
+    <p class="lead dim">
+      Pecho y brazos, abdomen y piernas suben por separado. Son 10 rangos, y todos en tu liga ven cuál llevas puesto.
+    </p>
+    <div class="seg" role="group" aria-label="Figura">
+      <button type="button" data-figure="hombre" aria-pressed="true">Hombre</button>
+      <button type="button" data-figure="mujer" aria-pressed="false">Mujer</button>
+    </div>
+  </div>
+
+  <div class="stage" id="rank-stage" style={`--accent:${first.accent};--glow:${first.glow};--letters:${first.name.length}`}>
+    <div class="stage-name" id="rank-big" aria-hidden="true">{first.name}</div>
+    <img
+      id="rank-body"
+      src={bodySrc(first.id)}
+      alt={`Cuerpo en rango ${first.name}`}
+      width="640"
+      height="960"
+      loading="lazy"
+      decoding="async"
+      draggable="false"
+    />
+  </div>
+
+  <div class="wrap ranks-foot">
+    <p class="rank-label"><strong id="rank-name">{first.name}</strong> desde <span id="rank-min">{first.min}</span></p>
+    <div class="chips">
+      {
+        MUSCLE_RANKS.map((r, i) => (
+          <button type="button" data-rank={i} aria-label={`${r.name}, desde ${r.min}`} aria-pressed={i === start ? "true" : "false"}>
+            <img src={muscleBadgeSrc(r.id)} alt="" width="200" height="200" loading="lazy" decoding="async" />
+          </button>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  import { MUSCLE_RANKS, bodySrc, type Figure } from "@/lib/ranks";
+
+  const section = document.querySelector<HTMLElement>("#rangos")!;
+  const stage = section.querySelector<HTMLElement>("#rank-stage")!;
+  const body = section.querySelector<HTMLImageElement>("#rank-body")!;
+  const big = section.querySelector<HTMLElement>("#rank-big")!;
+  const label = section.querySelector<HTMLElement>("#rank-name")!;
+  const min = section.querySelector<HTMLElement>("#rank-min")!;
+  const chips = section.querySelectorAll<HTMLButtonElement>("[data-rank]");
+  const figures = section.querySelectorAll<HTMLButtonElement>("[data-figure]");
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const total = MUSCLE_RANKS.length;
+
+  let index = Number(section.dataset.start);
+  let figure: Figure = "hombre";
+  let auto = true;
+  let visible = false;
+  let turn = 0;
+
+  const show = async (next: number) => {
+    index = (next + total) % total;
+    const rank = MUSCLE_RANKS[index]!;
+    const mine = ++turn;
+
+    // Cambia todo junto, cuando el cuerpo ya está cargado.
+    const image = new Image();
+    image.src = bodySrc(rank.id, figure);
+    await image.decode().catch(() => {});
+    if (mine !== turn) return;
+
+    body.src = image.src;
+    body.alt = `Cuerpo en rango ${rank.name}`;
+    big.textContent = label.textContent = rank.name;
+    min.textContent = rank.min;
+    stage.style.setProperty("--accent", rank.accent);
+    stage.style.setProperty("--glow", rank.glow);
+    stage.style.setProperty("--letters", String(rank.name.length));
+    chips.forEach((chip, i) => chip.setAttribute("aria-pressed", String(i === index)));
+  };
+
+  const pick = (next: number) => {
+    auto = false;
+    void show(next);
+  };
+
+  chips.forEach((chip, i) => chip.addEventListener("click", () => pick(i)));
+  figures.forEach((button) =>
+    button.addEventListener("click", () => {
+      figure = button.dataset.figure as Figure;
+      figures.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+      void show(index);
+    }),
+  );
+
+  // Deslizar sobre el cuerpo cambia de rango.
+  let fromX: number | null = null;
+  stage.addEventListener("pointerdown", (e) => (fromX = e.clientX));
+  stage.addEventListener("pointercancel", () => (fromX = null));
+  window.addEventListener("pointerup", (e) => {
+    if (fromX === null) return;
+    const moved = e.clientX - fromX;
+    fromX = null;
+    if (Math.abs(moved) > 40) pick(index + (moved < 0 ? 1 : -1));
+  });
+
+  new IntersectionObserver(([entry]) => (visible = entry?.isIntersecting ?? false)).observe(stage);
+  window.setInterval(() => {
+    if (auto && visible && !document.hidden && !reduced.matches) void show(index + 1);
+  }, 2200);
+</script>

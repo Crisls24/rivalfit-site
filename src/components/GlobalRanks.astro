@@ -1,0 +1,24 @@
+---
+import { GLOBAL_RANKS, globalBadgeSrc } from "@/lib/ranks";
+---
+
+<section id="global">
+  <div class="wrap global">
+    <div class="two global-head">
+      <h2>De Novato a Leyenda.</h2>
+      <p class="lead dim">
+        Tu rango global sube con todas tus repeticiones confirmadas. ¿Te animas contra todos? En el ranking Global solo aparece quien acepta.
+      </p>
+    </div>
+    <ul class="badges">
+      {
+        GLOBAL_RANKS.map((r) => (
+          <li>
+            <img src={globalBadgeSrc(r.id)} alt="" width="200" height="200" loading="lazy" decoding="async" />
+            {r.name}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

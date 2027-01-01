@@ -1,22 +1,25 @@
-# RivalFit — Sitio oficial
+# Retaly — Sitio oficial
 
-Landing oficial y canal de descarga de RivalFit: la app Android que convierte
+Landing oficial y canal de descarga de Retaly: la app Android que convierte
 el entrenamiento en una competencia real con tus amigos. Ligas privadas de
 hasta 10 personas, ranking semanal y validación de repeticiones con visión por
 computadora directamente en el teléfono.
 
 Sitio estático de una sola página, sin backend ni llamadas a APIs en tiempo de
-ejecución. Dominio configurado: <https://rivalfit.iscx.site>.
+ejecución. Dominio configurado: <https://retaly.iscx.site>.
 
 ## Qué incluye
 
-- **Landing completa:** Hero, Cómo funciona, Anti-trampas, Descarga y FAQ.
+- **Landing completa:** Hero, Cómo funciona, Ligas, Rangos,
+  Ranking global, Avance, Preguntas y Descarga.
 - **Descarga de la beta Android:** CTA directo al APK más reciente.
-- **Tema claro/oscuro:** persistente en `localStorage` y sin parpadeo al cargar.
-- **UX cuidada:** reveal on scroll, progreso de lectura, spotlight y efectos de
-  cursor solo en dispositivos con puntero fino.
+- **Arte real de la app:** cuerpos, medallas e insignias de Retaly en WebP.
+- **Rangos interactivos:** avanzan solos y cambian al deslizar, al tocar una
+  medalla o al elegir hombre o mujer.
+- **Contador en vivo:** el video de sentadillas suma una repetición por vuelta y
+  solo se reproduce cuando está a la vista.
 - **Accesibilidad:** navegación por teclado, skip link, `aria-label`s y respeto
-  a `prefers-reduced-motion`.
+  a `prefers-reduced-motion` (sin video ni movimiento automático).
 - **SEO:** Open Graph/Twitter, datos estructurados `SoftwareApplication`,
   `robots.txt`, `sitemap.xml` y favicon.
 - **Responsive:** composición adaptada de móvil a escritorio.
@@ -30,8 +33,8 @@ y la infraestructura de despliegue viven en espacios separados.
 | ------------- | ----------------------------------------------------- |
 | Framework     | Astro 7 (salida estática)                             |
 | Lenguaje      | TypeScript 6 en modo estricto                         |
-| Estilos       | Tailwind CSS v4 + design tokens en `global.css`       |
-| Tipografías   | Inter, Space Grotesk y JetBrains Mono (auto-hosteada) |
+| Estilos       | CSS propio en `global.css` sobre Tailwind CSS v4      |
+| Tipografías   | Poppins (auto-hosteada)                               |
 | Interactividad| Scripts nativos del navegador, sin framework de UI    |
 
 ## Requisitos
@@ -66,32 +69,35 @@ Antes de dar por terminado un cambio, ejecuta `npm run check` y `npm run build`.
 ├── astro.config.mjs          # Dominio base y plugin de Tailwind
 ├── public/
 │   ├── apk/                  # Contrato de descarga + APK local (no versionado)
-│   ├── assets/videos/        # Clips de demostración y poster
+│   ├── assets/retaly/        # Capturas, video de sentadillas y rangos (WebP)
+│   ├── assets/videos/        # Clips del diseño anterior, ya sin uso
 │   ├── favicon.svg
 │   ├── og.png                # Imagen social 1200×630
 │   ├── robots.txt
 │   └── sitemap.xml
 ├── scripts/
-│   ├── gen-og.mjs            # Regenera public/og.png
-│   └── gen-poster.ps1        # Extrae el poster desde un clip
+│   ├── gen-og.mjs            # Regenera public/og.png a partir de og.html
+│   ├── og.html               # Diseño de la imagen social
+│   └── gen-poster.ps1        # Poster del diseño anterior, ya sin uso
 └── src/
-    ├── components/           # Hero, HowItWorks, AntiCheat, Download, Faq, Nav, Footer, Logo
+    ├── components/           # Una sección por archivo, más Nav, Footer, Logo y Phone
     ├── layouts/
-    │   └── Layout.astro      # Head SEO/OG, JSON-LD, tema, scripts globales
+    │   └── Layout.astro      # Head SEO/OG, JSON-LD y tipografía
     ├── lib/
-    │   └── site.ts           # Nombre, URL, descripción, navegación y rutas del APK
+    │   ├── ranks.ts          # Rangos del cuerpo y del ranking global
+    │   └── site.ts           # Nombre, URL, descripción, navegación, legales y APK
     ├── pages/
     │   └── index.astro       # Composición de la página
-    ├── scripts/
-    │   └── ux.ts             # Reveal, scroll, cursor y animaciones
     └── styles/
-        └── global.css        # Tokens del brand kit, tema oscuro y utilidades
+        └── global.css        # Colores, tipografía y estilos de cada sección
 ```
 
 Puntos de edición:
 
 - **Datos globales:** `src/lib/site.ts` es la fuente única para nombre, dominio,
   descripción, navegación y rutas del APK.
+- **Términos y Privacidad:** cuando existan las páginas, agrégalas a
+  `LEGAL_LINKS` en `src/lib/site.ts` y aparecen en el pie.
 - **Contenido de secciones:** los textos y arrays viven en su componente
   correspondiente; no se duplican entre archivos.
 - **Metadatos:** `src/layouts/Layout.astro` centraliza SEO, Open Graph y JSON-LD.
@@ -134,11 +140,12 @@ El contrato completo de la carpeta está en `public/apk/README.md`.
 
 ## Assets
 
-- **Vídeos:** clips de stock en `public/assets/videos/` (licencia Coverr, sin
-  atribución requerida).
-- **Poster:** `workout-demo-poster.jpg` es un frame real de uno de los clips; se
-  regenera con `scripts/gen-poster.ps1`.
-- **OG image:** se regenera con `node scripts/gen-og.mjs`.
+- **Arte de la app:** `public/assets/retaly/` tiene las capturas, el video de
+  sentadillas y los rangos. Salen de la app Retaly, ya comprimidos.
+- **Clips anteriores:** `public/assets/videos/` y `scripts/gen-poster.ps1` son del
+  diseño anterior y la página ya no los usa.
+- **OG image:** se edita en `scripts/og.html` y se regenera con
+  `node scripts/gen-og.mjs` (usa el Edge o Chrome instalado).
 - La carpeta local `/Videos/` contiene copias de trabajo y está ignorada por Git.
 
 ## Despliegue
@@ -153,6 +160,8 @@ El servidor debe:
 - Incluir `public/apk/rivalfit-latest.apk` en el despliegue.
 - Entregar los `.apk` con `Content-Type: application/vnd.android.package-archive`.
 - Permitir descargas de archivos grandes (el APK supera los 200 MB).
+- Redirigir el dominio anterior (`rivalfit.iscx.site`) a `retaly.iscx.site`
+  conservando la ruta. Ejemplo en `deploy/nginx-retaly.example.conf`.
 
 ## Seguridad
 
