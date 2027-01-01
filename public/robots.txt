@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rivalfit.iscx.site/sitemap.xml
+Sitemap: https://retaly.iscx.site/sitemap.xml

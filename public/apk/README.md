@@ -1,6 +1,6 @@
 # /apk — Descarga del APK
 
-Carpeta de publicación del APK firmado de RivalFit para Android. El botón de
+Carpeta de publicación del APK firmado de Retaly para Android. El botón de
 descarga del sitio apunta directamente a `rivalfit-latest.apk`.
 
 ## Archivos esperados

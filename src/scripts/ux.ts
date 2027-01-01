@@ -1,4 +1,4 @@
-// ═══ RIVALFIT — UX interactiva ═══
+// ═══ RETALY — UX interactiva ═══
 // Guardián de moto reducida y pointer fino (solo desktop para efectos de cursor).
 
 const reduceMotion =

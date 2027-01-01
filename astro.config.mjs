@@ -3,7 +3,7 @@ import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
-  site: "https://rivalfit.iscx.site",
+  site: "https://retaly.iscx.site",
   vite: {
     plugins: [tailwindcss()],
   },
