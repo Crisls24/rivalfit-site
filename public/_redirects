@@ -1,0 +1,3 @@
+# El APK pasa del límite de 25 MiB por archivo de Cloudflare Pages:
+# lo sigue entregando el servidor propio, en el dominio anterior.
+/apk/* https://rivalfit.iscx.site/apk/:splat 302
