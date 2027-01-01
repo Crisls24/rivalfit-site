@@ -106,7 +106,7 @@ Puntos de edición:
 
 ## Descarga del APK
 
-El botón de descarga apunta directamente a `/apk/rivalfit-latest.apk`. Hoy el
+El botón de descarga apunta directamente a `/apk/retaly-1.0.0-2.apk`. Hoy el
 sitio **no** consulta `SHA256SUMS` ni muestra el hash en pantalla: el enlace está
 siempre activo y devolverá 404 si el archivo no está presente en el despliegue.
 
@@ -117,14 +117,13 @@ release antes de arrancar el servidor o hacer el build.
 Publicar una nueva beta:
 
 ```powershell
-# 1. Copia el APK firmado
-Copy-Item .\build\app\outputs\flutter-apk\app-release.apk .\public\apk\rivalfit-latest.apk
+# 1. Copia el APK firmado con un nombre NUEVO (retaly-<versión>-<compilación>.apk):
+#    Cloudflare guarda cada .apk una semana. Cambia también apkLatestPath en src/lib/site.ts
+#    y la redirección de rivalfit-latest.apk en el nginx del servidor.
+Copy-Item .\build\app\outputs\flutter-apk\app-release.apk .\public\apk\retaly-1.0.0-2.apk
 
-# 2. Opcional: conserva una copia versionada
-Copy-Item .\public\apk\rivalfit-latest.apk .\public\apk\rivalfit-1.0.0.apk
-
-# 3. Genera checksums para verificación manual
-Get-FileHash .\public\apk\rivalfit-*.apk -Algorithm SHA256 |
+# 2. Genera checksums para verificación manual
+Get-FileHash .\public\apk\retaly-*.apk -Algorithm SHA256 |
   ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)" } |
   Set-Content .\public\apk\SHA256SUMS -Encoding ascii
 ```
@@ -133,7 +132,7 @@ En Linux/CI:
 
 ```bash
 cd public/apk
-sha256sum rivalfit-*.apk > SHA256SUMS
+sha256sum retaly-*.apk > SHA256SUMS
 ```
 
 El contrato completo de la carpeta está en `public/apk/README.md`.
@@ -157,9 +156,9 @@ fuera de este repositorio.
 El servidor debe:
 
 - Servir `dist/` como raíz del dominio configurado.
-- Incluir `public/apk/rivalfit-latest.apk` en el despliegue.
+- Incluir `public/apk/retaly-1.0.0-2.apk` en el despliegue.
 - Entregar los `.apk` con `Content-Type: application/vnd.android.package-archive`.
-- Permitir descargas de archivos grandes (el APK supera los 200 MB).
+- Permitir descargas de archivos grandes (el APK pesa unos 107 MB).
 - Redirigir el dominio anterior (`rivalfit.iscx.site`) a `retaly.iscx.site`
   conservando la ruta. Ejemplo en `deploy/nginx-retaly.example.conf`.
 

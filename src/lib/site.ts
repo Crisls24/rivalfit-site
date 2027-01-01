@@ -10,8 +10,8 @@ export const SITE = {
 
 export const APP = {
   androidMin: "Android 10 o superior",
-  apkLatestPath: "/apk/rivalfit-latest.apk",
-  apkVersionedPath: "/apk/rivalfit-1.0.0.apk",
+  apkLatestPath: "/apk/retaly-1.0.0-2.apk",
+  apkVersionedPath: "/apk/retaly-1.0.0-2.apk",
 } as const;
 
 export const NAV_LINKS = [
