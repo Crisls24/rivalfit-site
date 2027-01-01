@@ -31,6 +31,33 @@ Los rangos cambian solos, al deslizar o al tocar una medalla.
 - **Sin datos personales en el código:** los textos legales se completan al
   compilar. Si falta un dato, el sitio no se publica a medias.
 
+## Por dentro
+
+| HTML | CSS | JavaScript |
+| :---: | :---: | :---: |
+| 5.0 KB | 4.3 KB | 1.2 KB |
+
+<div align="center"><sub>Página de inicio, comprimida con gzip, sin contar imágenes, video ni tipografías</sub></div>
+
+```mermaid
+flowchart LR
+  A["Componentes<br/>de Astro"] --> C["astro build"]
+  B["Datos legales<br/>fuera de Git"] --> C
+  C -->|"falta un dato"| X["El build falla"]
+  C --> D["HTML estático"] --> E["nginx"] --> F["Cloudflare"] --> G["Visitante"]
+```
+
+| El problema | La solución |
+| --- | --- |
+| El cuerpo y el nombre del rango podían cambiar a destiempo | La imagen se decodifica antes de cambiar la pantalla. Si eliges otro rango mientras carga, el anterior se descarta |
+| El video y los rangos gastarían batería sin que nadie los vea | `IntersectionObserver` los pausa fuera de la pantalla |
+| Cloudflare guarda cada APK una semana | Cada versión se publica con un nombre de archivo nuevo |
+| El repositorio es público y los textos legales llevan datos personales | Marcadores que se llenan al compilar, con los caracteres especiales escapados |
+
+→ [`Ranks.astro`](src/components/Ranks.astro)
+· [`HowItWorks.astro`](src/components/HowItWorks.astro)
+· [`legal.ts`](src/lib/legal.ts)
+
 <details>
 <summary><b>Ejecutar el código</b></summary>
 
